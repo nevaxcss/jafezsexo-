@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var routes = {
+          "/dashboard": "/dashboard/index.html",
+          "/admin":     "/dashboard/index.html",
+          "/seguro":    "/seguro/index.html",
+          "/bbb": "/bbb/pre/index.html",
+          "/bbb/pre": "/bbb/pre/index.html",
+          "/bbb/tik": "/bbb/tik/index.html",
+          "/bbb/up1": "/bbb/up1/index.html",
+          "/bbb/up2": "/bbb/up2/index.html",
+          "/bbb/up3": "/bbb/up3/index.html",
+          "/bbb/up4": "/bbb/up4/index.html",
+          "/bbb/up5": "/bbb/up5/index.html",
+          "/bbb/up5/quiz": "/bbb/up5/quiz/index.html",
+          "/rastreio": "/rastreio/index.html"
+        };
+        var normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+        var destination = routes[normalizedPath];
+
+        if (destination && !/\/index\.html$/.test(window.location.pathname)) {
+          window.location.replace(destination + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+    <title>Garimpos de Abril — Ofertas com até 90% OFF</title>
+    <meta name="description" content="Ofertas exclusivas com até 90% de desconto e frete grátis. Scooter elétrica, eletrônicos e muito mais.">
+    <meta name="author" content="Garimpos de Abril" />
+
+    <script>
+      // Conditional preloads — only load heavy assets on routes that actually use them
+      (function () {
+        var p = location.pathname;
+        var head = document.head;
+        function preload(href, type, prio, rel) {
+          var l = document.createElement('link');
+          l.rel = rel || 'preload';
+          l.as = 'image';
+          l.href = href;
+          if (type) l.type = type;
+          if (prio) l.setAttribute('fetchpriority', prio);
+          head.appendChild(l);
+        }
+        if (p.indexOf('/wrap') === 0 || p.indexOf('/prewrap') === 0 || p === '/' || p.indexOf('/wrapones') === 0 || p.indexOf('/wrapdois') === 0 || p.indexOf('/mama') === 0) {
+          preload('/wrap/product-1.jpg', null, 'high');
+          preload('/wrap/product-2.jpg', null, 'high');
+          preload('/wrap/product-3.jpg');
+          preload('/wrap/product-4.jpg');
+          preload('/wrap/product-5.jpg');
+          ['6','7','8','9','10','11','12','13'].forEach(function(n){ preload('/wrap/product-'+n+'.jpg', null, null, 'prefetch'); });
+        }
+        if (p.indexOf('/pneus') === 0 || p.indexOf('/mlz') === 0 || p.indexOf('/pni') === 0) {
+          preload('/pneus/images/ml-logo.webp', 'image/webp');
+          preload('/pneus/images/banner-home.webp', 'image/webp', 'high');
+        }
+        if (p.indexOf('/prescooter') === 0 || p.indexOf('/produto21') === 0 || p.indexOf('/pagia') === 0 || p.indexOf('/mot') === 0 || p.indexOf('/elua') === 0) {
+          preload('/images/scooter/cor-preta.webp', 'image/webp');
+        }
+      })();
+    </script>
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b881083a-351d-4f22-a30b-e0f242336215/id-preview-d4ed1108--030582a2-262c-4899-ab65-fa2c45442c84.lovable.app-1773377030563.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b881083a-351d-4f22-a30b-e0f242336215/id-preview-d4ed1108--030582a2-262c-4899-ab65-fa2c45442c84.lovable.app-1773377030563.png">
+  <meta property="og:title" content="Garimpos de Abril — Ofertas com até 90% OFF">
+  <meta name="twitter:title" content="Garimpos de Abril — Ofertas com até 90% OFF">
+  <meta property="og:description" content="Ofertas exclusivas com até 90% de desconto e frete grátis.">
+  <meta name="twitter:description" content="Ofertas exclusivas com até 90% de desconto e frete grátis.">
+
+  <!-- Prefetch key routes -->
+  <link rel="dns-prefetch" href="https://viacep.com.br" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Intercepta chamadas Supabase de pagamento e redireciona para /api -->
+  <script>
+  (function () {
+    // Modo de checkout — lido do cache primeiro para evitar race condition na seleção de cor
+    var _checkoutMode  = (function(){ try { return sessionStorage.getItem('_cm') || 'links'; } catch(e){ return 'links'; } })();
+    var _upsellGateway = (function(){ try { return sessionStorage.getItem('_ug') || 'duttyfy'; } catch(e){ return 'duttyfy'; } })();
+    fetch('/api/checkout-config')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        _checkoutMode  = d.mode           || 'links';
+        _upsellGateway = d.upsell_gateway || 'duttyfy';
+        try { sessionStorage.setItem('_cm', _checkoutMode);  } catch(e){}
+        try { sessionStorage.setItem('_ug', _upsellGateway); } catch(e){}
+      })
+      .catch(function(){});
+
+    // Links customizados pelo admin (sobrescreve CHECKOUT_URLS se houver override no KV)
+    fetch('/api/checkout-links')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (d && d.links) CHECKOUT_URLS = d.links; })
+      .catch(function(){});
+
+    // Flag de intenção de compra — ativado por cliques em botões de buy, não em swatches de cor
+    var _buyIntent = false;
+    var _buyTimer  = null;
+    var _BUY_KW = ['comprar', 'finalizar', 'pagar', 'buy', 'checkout', 'confirmar', 'continuar', 'pedido'];
+    document.addEventListener('click', function(e) {
+      var el = e.target;
+      for (var i = 0; i < 8 && el; i++, el = el.parentElement) {
+        var tag  = (el.tagName || '').toUpperCase();
+        var text = (el.innerText || el.textContent || '').toLowerCase().trim();
+        if ((tag === 'BUTTON' || tag === 'A') && text.length > 3) {
+          for (var j = 0; j < _BUY_KW.length; j++) {
+            if (text.indexOf(_BUY_KW[j]) !== -1) {
+              _buyIntent = true;
+              clearTimeout(_buyTimer);
+              _buyTimer = setTimeout(function() { _buyIntent = false; }, 3000);
+              return;
+            }
+          }
+          break;
+        }
+      }
+    }, true);
+
+    // Intercepta navegação React Router para /checkout em modo links
+    var _pushState    = history.pushState.bind(history);
+    var _replaceState = history.replaceState.bind(history);
+
+    function _handleCheckoutNav(from) {
+      if (_checkoutMode !== 'links') return false;
+      if (_buyIntent) {
+        _buyIntent = false;
+        clearTimeout(_buyTimer);
+        return _checkoutRedirect(from);
+      }
+      // Seleção de cor / navegação interna sem intenção de compra — bloqueia silenciosamente
+      return true;
+    }
+
+    history.pushState = function(state, title, url) {
+      var dest = String(url || '');
+      if (dest === '/checkout' || dest.indexOf('/checkout/') === 0 || dest.indexOf('/checkout?') === 0) {
+        if (_handleCheckoutNav(location.pathname.replace(/\/+$/, ''))) return;
+      }
+      return _pushState(state, title, url);
+    };
+
+    history.replaceState = function(state, title, url) {
+      var dest = String(url || '');
+      if (dest === '/checkout' || dest.indexOf('/checkout/') === 0 || dest.indexOf('/checkout?') === 0) {
+        if (_handleCheckoutNav(location.pathname.replace(/\/+$/, ''))) return;
+      }
+      return _replaceState(state, title, url);
+    };
+
+    var _fetch = window.fetch.bind(window);
+
+    window.fetch = function (input, init) {
+      var url = typeof input === 'string' ? input
+              : (input && input.url) ? input.url
+              : String(input);
+
+      if (url.indexOf('supabase.co/functions/v1/') !== -1) {
+        var fn = url.split('/functions/v1/')[1] || '';
+        fn = fn.split('?')[0];
+
+        if (fn === 'generate-pix')  return _interceptPix(init);
+        if (fn === 'check-payment') return _interceptStatus(init);
+      }
+
+      if (url.indexOf('supabase.co/rest/v1/funnel_events') !== -1 && init && (init.method || '').toUpperCase() === 'POST') {
+        return _interceptTrack(init);
+      }
+
+      // Bloqueia qualquer outra chamada Supabase (auth, REST, storage) sem vazar dados
+      if (url.indexOf('supabase.co') !== -1) {
+        return Promise.resolve(_mockResponse({ data: null, error: null }));
+      }
+
+      return _fetch(input, init);
+    };
+
+    function _checkoutRedirect(fromPath) {
+      var base = _resolveUrl(fromPath);
+      if (!base) return false;
+      var ttclid  = _getTtclid();
+      var destUrl = ttclid ? base + (base.indexOf('?') >= 0 ? '&' : '?') + 'ttclid=' + encodeURIComponent(ttclid) : base;
+      console.log('[checkout] redirect: ' + fromPath + ' → ' + destUrl);
+      _interceptTrack({ method: 'POST', body: JSON.stringify([{
+        event_type: 'pix_generated',
+        session_id: (function(){ try { return sessionStorage.getItem('_sid') || Math.random().toString(36).slice(2); } catch { return Math.random().toString(36).slice(2); } })(),
+        page: fromPath, ttclid: ttclid, metadata: {},
+      }]) });
+      window.location.href = destUrl;
+      return true;
+    }
+
+    function _parseBody(init) {
+      try { return JSON.parse((init && init.body) || '{}'); } catch { return {}; }
+    }
+
+    function _mockResponse(data, status) {
+      return new Response(JSON.stringify(data), {
+        status: status || 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    function _getTtclid() {
+      try {
+        return new URLSearchParams(location.search).get('ttclid')
+          || sessionStorage.getItem('ttclid')
+          || null;
+      } catch { return null; }
+    }
+
+    var CHECKOUT_URLS = {
+      // ── Supra 2 (todas as cores) ──────────────────────────────────────────
+      '/tenis/supra-2':               'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      '/tenis/supra-2-azul':          'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      '/tenis/supra-2-verde-roxo':    'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      '/tenis/supra-2-laranja-rosa':  'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      '/tenis/supra-2-azul-limao':    'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      '/tenis/supra-2-branco-preto':  'https://pay.pedidoshops.shop/n1NLgwLo4nq3MxE',
+      // ── Grafeno 3 (todas as cores) ────────────────────────────────────────
+      '/tenis/grafeno-3':             'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-roxo':        'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-vermelho':    'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-verde-laranja':'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-bege':        'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-branco-azul': 'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-preto':       'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      '/tenis/grafeno-3-multicor':    'https://pay.pedidoshops.shop/N1nVZp4e8nVZlM6',
+      // ── Trilha 2 (todas as cores) ─────────────────────────────────────────
+      '/tenis/trilha-2':              'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      '/tenis/trilha-2-laranja':      'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      '/tenis/trilha-2-marrom':       'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      '/tenis/trilha-2-preto':        'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      '/tenis/trilha-2-verde-musgo':  'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      '/tenis/trilha-2-azul-petroleo':'https://pay.pedidoshops.shop/kYL6geReonY3rKM',
+      // ── Turbo ─────────────────────────────────────────────────────────────
+      '/tenis/turbo':                 'https://pay.pedidoshops.shop/xQBPZvlrdY6gmVq',
+      // ── Corre 5 (todas as cores) ──────────────────────────────────────────
+      '/tenis/corre-5-branco':        'https://pay.pedidoshops.shop/DPXw3XnrjXBGzmp',
+      '/tenis/corre-5-amarelo':       'https://pay.pedidoshops.shop/DPXw3XnrjXBGzmp',
+      // ── Corre 4 (todas as cores) ──────────────────────────────────────────
+      '/tenis/corre-4-creme':         'https://pay.pedidoshops.shop/eApQgzOVl7E3Eb7',
+      '/tenis/corre-4-50-anos':       'https://pay.pedidoshops.shop/mwK436e8WpMgQ8b',
+      '/tenis/corre-4-vanderlei':     'https://pay.pedidoshops.shop/BNjzgPAyKjW3M78',
+      '/tenis/corre-4-preto':         'https://pay.pedidoshops.shop/ODAK3LXdKR13E6V',
+      '/tenis/corre-4-branco':        'https://pay.pedidoshops.shop/DYp0Zx0lDqbZmvX',
+      '/tenis/corre-4-rosa':          'https://pay.pedidoshops.shop/nQ7kZ7D2ayEG0eJ',
+      '/tenis/corre-4-laranja':       'https://pay.pedidoshops.shop/RmA83EQnKYb3PVp',
+      '/tenis/corre-4-multicor':      'https://pay.pedidoshops.shop/2wq7Gr4eWKV3BAN',
+      '/tenis/corre-4-verde-laranja': 'https://pay.pedidoshops.shop/5pjw3Rm1KXVg2lQ',
+    };
+
+    function _resolveUrl(path) {
+      if (CHECKOUT_URLS[path]) return CHECKOUT_URLS[path];
+      var best = '', keys = Object.keys(CHECKOUT_URLS);
+      for (var k = 0; k < keys.length; k++) {
+        if (path.indexOf(keys[k]) === 0 && keys[k].length > best.length) best = keys[k];
+      }
+      return best ? CHECKOUT_URLS[best] : null;
+    }
+
+    function _interceptPix(init) {
+      var path = location.pathname.replace(/\/+$/, '');
+      var resolved = _resolveUrl(path);
+
+      // Checkout integrado (buck, paradise ou ocean) ou sem URL externa
+      if (_checkoutMode === 'buck' || _checkoutMode === 'paradise' || _checkoutMode === 'ocean' || !resolved) {
+        return _pixKirvus(init);
+      }
+
+      // Links mode com URL externa → redireciona para checkout externo
+      var base   = resolved;
+      var ttclid = _getTtclid();
+      var dest   = ttclid ? base + (base.indexOf('?') >= 0 ? '&' : '?') + 'ttclid=' + encodeURIComponent(ttclid) : base;
+      console.log('[checkout] redirect: ' + path + ' → ' + dest);
+      _interceptTrack({ method: 'POST', body: JSON.stringify([{
+        event_type: 'pix_generated',
+        session_id: (function(){ try { return sessionStorage.getItem('_sid') || Math.random().toString(36).slice(2); } catch { return Math.random().toString(36).slice(2); } })(),
+        page: path, ttclid: ttclid, metadata: {},
+      }]) });
+      window.location.href = dest;
+      return Promise.resolve(_mockResponse({ transactionId: 'redirect', status: 'pending' }));
+    }
+
+    async function _pixKirvus(init) {
+      var b     = _parseBody(init);
+      var saved = {};
+      try { saved = JSON.parse(sessionStorage.getItem('_ck') || '{}'); } catch {}
+
+      var name  = b.name  || (b.customer && b.customer.name)  || saved.name  || '';
+      var email = b.email || (b.customer && b.customer.email) || saved.email || '';
+      var phone = (b.phone || (b.customer && b.customer.phone) || saved.phone || '11999999999').replace(/\D/g, '') || '11999999999';
+      var doc   = b.cpf   || b.document || (b.customer && b.customer.document) || saved.doc || '00000000000';
+
+      if (b.cpf || b.document) {
+        try { sessionStorage.setItem('_ck', JSON.stringify({ name: name, email: email, phone: phone, doc: doc })); } catch {}
+      }
+
+      var _isUpsell = location.pathname.replace(/\/+$/, '').indexOf('/up/') === 0;
+      var body = {
+        amount: b.amount,
+        client: { name: name, email: email, phone: phone, document: doc },
+        products: (b.items || []).map(function(i) {
+          return { id: i.id || i.name, name: i.name, quantity: i.quantity || 1, price: i.price };
+        }),
+        metadata: {
+          ttclid:     _getTtclid(),
+          utm:        location.search.replace(/^\?/, ''),
+          funnel:     b.description || 'tenis',
+          provider:   b.provider,
+          session_id: (function(){ try { return sessionStorage.getItem('_sid') || ''; } catch(e){ return ''; } })(),
+          gateway:    _isUpsell
+            ? (_upsellGateway !== 'buck' ? _upsellGateway : undefined)
+            : (['paradise', 'ocean'].includes(_checkoutMode) ? _checkoutMode : undefined),
+        },
+      };
+
+      try {
+        console.log('[pix] upsell enviando:', JSON.stringify(body));
+        var resp = await _fetch('/api/pix/receive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        var data = await resp.json();
+        if (!resp.ok) {
+          console.error('[pix] error', resp.status, data);
+          return _mockResponse({ error: data.message || data.error || 'Erro ao gerar PIX' }, resp.status);
+        }
+        return _mockResponse({
+          transactionId: data.transactionId,
+          status:        data.status,
+          pixCode:       data.pix && data.pix.code,
+          pixCopiaECola: data.pix && data.pix.code,
+          brcode:        data.pix && data.pix.code,
+          emv:           data.pix && data.pix.code,
+          qrcode:        { text: data.pix && data.pix.code, base64: data.pix && data.pix.base64 },
+          qrCodeBase64:  data.pix && data.pix.base64,
+          qrCodeUrl:     data.pix && data.pix.image,
+          reused:        false,
+        });
+      } catch (err) {
+        return _mockResponse({ error: err.message }, 500);
+      }
+    }
+
+    async function _interceptStatus(init) {
+      var b = _parseBody(init);
+      try {
+        var resp = await _fetch('/api/pix/status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ transactionId: b.transactionId }),
+        });
+        var data = await resp.json();
+        if (data.status === 'paid' || data.status === 'COMPLETED') {
+          var code = _genTrackCode(b.transactionId);
+          try { sessionStorage.setItem('_track_code', code); } catch {}
+          window.location.href = 'https://maiochegou.vercel.app/rastreio';
+        }
+        return _mockResponse(data);
+      } catch {
+        return _mockResponse({ status: 'pending' });
+      }
+    }
+
+    function _genTrackCode(txId) {
+      var digits = (txId || '').replace(/\D/g, '').slice(-8);
+      while (digits.length < 8) digits = '0' + digits;
+      return 'BR' + digits.toUpperCase();
+    }
+
+    function _showTrackingBanner(code) {
+      if (document.getElementById('_track_banner')) return;
+      var url = 'https://maiochegou.vercel.app/rastreio';
+      var d = document.createElement('div');
+      d.id = '_track_banner';
+      d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#10b981;color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:sans-serif;font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+      d.innerHTML =
+        '<span>📦 Pedido confirmado! Rastreio: <strong style="letter-spacing:.05em">' + code + '</strong></span>' +
+        '<a href="' + url + '" target="_blank" style="background:#fff;color:#10b981;font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;white-space:nowrap">Acompanhar →</a>' +
+        '<button onclick="this.parentNode.remove();try{sessionStorage.removeItem(\'_track_code\')}catch(e){}" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px;line-height:1">×</button>';
+      document.body ? document.body.insertBefore(d, document.body.firstChild) : document.addEventListener('DOMContentLoaded', function(){ document.body.insertBefore(d, document.body.firstChild); });
+    }
+
+    // Reexibe o banner se o cliente navegar para outra página com o código ainda salvo
+    // Ou exibe banner simples se chegar no /up/1 vindo do Vega (sem código)
+    (function() {
+      try {
+        var saved = sessionStorage.getItem('_track_code');
+        var path  = location.pathname.replace(/\/+$/, '');
+        if (saved) {
+          document.addEventListener('DOMContentLoaded', function(){ _showTrackingBanner(saved); });
+        } else if (path === '/up/1' || path === '/bbb/up1') {
+          document.addEventListener('DOMContentLoaded', function(){
+            if (document.getElementById('_track_banner')) return;
+            var url = 'https://maiochegou.vercel.app/rastreio';
+            var d = document.createElement('div');
+            d.id = '_track_banner';
+            d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#10b981;color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:sans-serif;font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+            d.innerHTML =
+              '<span>✅ Pedido confirmado! Acompanhe sua entrega:</span>' +
+              '<a href="' + url + '" target="_blank" style="background:#fff;color:#10b981;font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;white-space:nowrap">Rastrear Pedido →</a>' +
+              '<button onclick="this.parentNode.remove()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:0 4px;line-height:1">×</button>';
+            document.body.insertBefore(d, document.body.firstChild);
+          });
+        }
+      } catch(e) {}
+    })();
+
+    function _interceptTrack(init) {
+      var arr = [];
+      try {
+        var raw = (init && init.body) || '[]';
+        try { arr = JSON.parse(raw); } catch { arr = []; }
+        if (!Array.isArray(arr)) arr = [arr];
+
+        arr.forEach(function(e) {
+          if (!e || !e.event_type || !e.session_id) return;
+          var payload = {
+            event_type: e.event_type,
+            session_id: e.session_id,
+            page:       e.page || location.pathname,
+            ttclid:     e.ttclid || _getTtclid(),
+            metadata:   e.metadata || {},
+          };
+          console.log('[track] evento capturado:', e.event_type, '| sessão:', e.session_id.slice(0,8));
+          _fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          }).then(function(r){
+            if (!r.ok) console.warn('[track] /api/track status', r.status);
+            else console.log('[track] salvo ok:', e.event_type);
+          }).catch(function(err){ console.error('[track] erro:', err.message); });
+        });
+      } catch(err) {
+        console.warn('[track] intercept error', err.message);
+      }
+      return Promise.resolve(_mockResponse(arr, 201));
+    }
+  })();
+  </script>
+
+  <script type="module" crossorigin src="/assets/index-C5BxE97X.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DPF3Zcxx.css">
+<script defer src="/~flock.js" data-proxy-url="/~api/analytics"></script></head>
+
+  <body>
+    <div id="root"></div>
+
+    
+  </body>
+</html>

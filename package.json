@@ -1,0 +1,9 @@
+{
+  "name": "maiochegou-tenis-mirror",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build_mirror.py",
+    "dev": "vercel dev"
+  }
+}
